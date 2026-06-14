@@ -3,7 +3,6 @@
 ---
 
 ## 🌍 Overview
-
 This project is a **workflow-based automation system** built using **n8n** that enables fast coordination between users and volunteers during emergencies such as:
 
 * 🩸 Blood requirement
@@ -171,3 +170,6 @@ A fully automated emergency response system that connects people in need with do
 
 **Dheeraj Pathariya**
 Aspiring Full Stack Developer | AI + Automation Enthusiast
+
+# local-resource-sharing-AI-automation-system
+AI-ready automation system for emergency resource sharing, donor matching, disaster alerts, and tracking using n8n workflows.
