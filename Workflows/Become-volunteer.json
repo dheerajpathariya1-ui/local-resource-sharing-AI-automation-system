@@ -1,0 +1,463 @@
+{
+  "name": "Become-volunteer",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "Become-volunteer",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -1712,
+        -352
+      ],
+      "id": "4b211a6c-5e92-4892-8735-b40d0bc49de6",
+      "name": "Webhook",
+      "webhookId": "729c266a-6b05-49ff-acff-8e0afca8a5a3"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a45842eb-0733-4a24-a985-fdc185d93d67",
+              "name": "name",
+              "value": "={{ $json.body.name }}",
+              "type": "string"
+            },
+            {
+              "id": "6e145a6b-f80c-482f-8bc5-3bc199037ff3",
+              "name": "phone",
+              "value": "={{ $json.body.phone }}",
+              "type": "string"
+            },
+            {
+              "id": "83f4ae9e-e1ea-4f97-a5ea-22a3ccd90620",
+              "name": "location",
+              "value": "={{ $json.body.location }}",
+              "type": "string"
+            },
+            {
+              "id": "65bf7b9a-797e-4d9e-b416-4c8b4be256df",
+              "name": "skill",
+              "value": "={{ $json.body.skill }}",
+              "type": "string"
+            },
+            {
+              "id": "1528c773-6f9f-41b9-83fc-d5edb755de76",
+              "name": "volunteerType",
+              "value": "={{ $json.body.volunteerType }}",
+              "type": "string"
+            },
+            {
+              "id": "417e4004-c46e-4728-afe3-1b6fb524d794",
+              "name": "availability",
+              "value": "={{ $json.body.availability }}",
+              "type": "string"
+            },
+            {
+              "id": "cd9f842a-c5ff-482a-ab54-445a7067a5bb",
+              "name": "TrackingId",
+              "value": "=VREQ-{{ Date.now() }}",
+              "type": "string"
+            },
+            {
+              "id": "5416acc0-3d3b-4457-a743-6e67a691c969",
+              "name": "cretedAt",
+              "value": "={{ $now }}",
+              "type": "string"
+            },
+            {
+              "id": "c39fab38-2f75-4da8-a0e4-1edd596af8da",
+              "name": "status",
+              "value": "Active",
+              "type": "string"
+            },
+            {
+              "id": "203c14b1-5c2a-4f02-8862-6d3a0e661ba1",
+              "name": "volunteerId",
+              "value": "=VID-{{ Date.now().toString().slice(-5) }}",
+              "type": "string"
+            },
+            {
+              "id": "fa8c95ab-06c7-4d0e-a03e-72dbf28e246f",
+              "name": "email",
+              "value": "={{ $json.body.email }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1840,
+        -112
+      ],
+      "id": "cce380ce-a8ff-42bd-bcbc-e4da62b376d0",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "b7e78e75-e46c-41bf-9348-c6e3dfb38122",
+              "leftValue": "={{$json.email}}",
+              "rightValue": "true",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -1408,
+        -112
+      ],
+      "id": "17c324a5-90fe-4e83-ad91-f363f99d0a3a",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "GOOGLE-SHEET-VALUE-ID",
+          "mode": "list",
+          "cachedResultName": "volunteer-sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/GOOGLE-SHEET-URL/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/GOOGLE-SHEET-URL/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "volunteerId": "={{ $('Edit Fields').item.json.volunteerId }}",
+            "phone": "={{ $('Edit Fields').item.json.phone }}",
+            "location": "={{ $('Edit Fields').item.json.location }}",
+            "skill": "={{ $('Edit Fields').item.json.skill }}",
+            "availability": "={{ $('Edit Fields').item.json.availability }}",
+            "name": "={{ $('Edit Fields').item.json.name }}",
+            "status": "={{ $('Edit Fields').item.json.status }}",
+            "volunteerType": "={{ $('Edit Fields').item.json.volunteerType }}",
+            "TrackingId": "={{ $('Edit Fields').item.json.TrackingId }}",
+            "createdAt": "={{ $('Edit Fields').item.json.cretedAt }}",
+            "email": "={{ $('Edit Fields').item.json.email }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "volunteerId",
+              "displayName": "volunteerId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "location",
+              "displayName": "location",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "skill",
+              "displayName": "skill",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "availability",
+              "displayName": "availability",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "volunteerType",
+              "displayName": "volunteerType",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "TrackingId",
+              "displayName": "TrackingId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "createdAt",
+              "displayName": "createdAt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -1168,
+        -32
+      ],
+      "id": "GOOGLE-SHEET-VALUR-ID",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "GOOGLE-SHEET-API",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Edit Fields').item.json.email }}",
+        "subject": "RESQ-DEPARTMENT",
+        "emailType": "text",
+        "message": "{   \"success\": false,   \"message\": \"Volunteer already registered\" }",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -1200,
+        -208
+      ],
+      "id": "GOOGLE-GMAIL-ID",
+      "name": "Send a message",
+      "webhookId": "a4213ab4-4178-4fd0-9d43-85a69a7594a2",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "GOOGLE-GMAIL-AUTH-ID",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.email }}",
+        "subject": "RESQ-DEPARTMENT",
+        "emailType": "text",
+        "message": "{   \"success\": true,   \"message\": \"Volunteer registered successfully\" }",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -960,
+        -32
+      ],
+      "id": "56da70a6-1fbe-4198-b5c2-af4c04b20113",
+      "name": "Send a message1",
+      "webhookId": "044ba6e0-9f3c-4115-8cdd-ccc94c7f83d0",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "zbX4bon1JpbsRYfp",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "GOOGLE-SHEET-VALUR-ID",
+          "mode": "list",
+          "cachedResultName": "volunteer-sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/GOOGLE-SHEET-URL/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/GOOGLE-SHEET-URL/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "email",
+              "lookupValue": "={{ $json.email }}"
+            },
+            {
+              "lookupColumn": "phone",
+              "lookupValue": "={{ $json.phone }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -1632,
+        -48
+      ],
+      "id": "GOOGLE-SHEET-VALUR-ID",
+      "name": "Get row(s) in sheet",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "GOOGLE-SHEET-API",
+          "name": "Google Sheets account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "243a4ccc-6525-49f3-a008-f6519576902c",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "22852c451e0028ab89d80aa9c47c0e6d4ca983dd6577f72f488f1512cca3dad1"
+  },
+  "id": "rWgXfeTBuEYKGl9a",
+  "tags": []
+}

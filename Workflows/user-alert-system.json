@@ -1,0 +1,110 @@
+{
+  "name": "user-alert-system",
+  "nodes": [
+    {
+      "parameters": {
+        "url": "https://api.open-meteo.com/v1/forecast?latitude=23.25&longitude=77.41&current=temperature_2m,rain&hourly=precipitation_probability,rain",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -160,
+        -112
+      ],
+      "id": "96968342-0d0b-45b4-be5b-6143c75dd958",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "jsCode": "const maxRain = Math.max(...$json.hourly.rain);\n\nlet riskLevel = \"LOW\";\n\nif (maxRain > 10) {\n  riskLevel = \"HIGH\";\n} else if (maxRain > 5) {\n  riskLevel = \"MEDIUM\";\n}\n\nreturn [{\n\n  currentTemp: $json.current.temperature_2m,\n  currentRain: $json.current.rain,\n  maxForecastRain: maxRain,\n  riskLevel: riskLevel\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        96,
+        -112
+      ],
+      "id": "b1dfd9e0-3d55-41a3-a530-2c1454af3ce5",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "alert-system",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -432,
+        -112
+      ],
+      "id": "39bd371a-e8c3-41e4-86fe-a0055e6eb26d",
+      "name": "Webhook",
+      "webhookId": "47d41b3d-3ab8-4814-80a6-482d985443b1"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        304,
+        -112
+      ],
+      "id": "c2a812ed-094a-4646-a0fb-b7dbc8e04128",
+      "name": "Respond to Webhook"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "2c920400-b6ef-4318-b147-a1dc31c6f652",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "22852c451e0028ab89d80aa9c47c0e6d4ca983dd6577f72f488f1512cca3dad1"
+  },
+  "id": "sIwgSjBONJ88dVa3",
+  "tags": []
+}

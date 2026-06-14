@@ -1,0 +1,467 @@
+{
+  "name": "Become-blood-donor",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": " Become-blood-donor",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -1376,
+        -416
+      ],
+      "id": "cdcf9ee0-5045-4f07-b0a0-5d7c6b295212",
+      "name": "Webhook",
+      "webhookId": "fafbf560-4b43-4a59-860d-cf11ff1188fd"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b9de24bc-5e3e-45da-9605-431da0eef0ec",
+              "name": "name",
+              "value": "={{ $json.body.name }}",
+              "type": "string"
+            },
+            {
+              "id": "0ef20102-dc61-47fe-9c8c-5ad23f061059",
+              "name": "location",
+              "value": "={{ $json.body.location }}",
+              "type": "string"
+            },
+            {
+              "id": "a4efd04c-a6c1-40e6-a6a4-e90f757fbf36",
+              "name": "phone",
+              "value": "={{ $json.body.phone }}",
+              "type": "string"
+            },
+            {
+              "id": "1de22755-0a96-4b26-aeb8-5f6e10b6ba3b",
+              "name": "skill",
+              "value": "={{ $json.body.skill }}",
+              "type": "string"
+            },
+            {
+              "id": "d9b3eab4-487b-4894-940c-dbede0c65c18",
+              "name": "email",
+              "value": "={{ $json.body.email }}",
+              "type": "string"
+            },
+            {
+              "id": "09c49711-273d-4155-8262-9de2a0aa186f",
+              "name": "resourceType",
+              "value": "={{ $json.body.resourceType }}",
+              "type": "string"
+            },
+            {
+              "id": "d3db3c41-fcad-404c-8eee-6cac39e10a57",
+              "name": "Age",
+              "value": "={{ $json.body.Age }}",
+              "type": "number"
+            },
+            {
+              "id": "e4070bae-1b84-441e-9b8a-7d3381391825",
+              "name": "gender",
+              "value": "={{ $json.body.gender }}",
+              "type": "string"
+            },
+            {
+              "id": "8e2b06ee-19f3-4ef5-87c5-0f87840445cb",
+              "name": "Bloodgroup",
+              "value": "={{ $json.body.Bloodgroup }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1360,
+        -192
+      ],
+      "id": "c7605dcc-9a81-4366-99cc-59da77f76cfc",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "GOOGLE-SHEET-VALUR-ID",
+          "mode": "list",
+          "cachedResultName": "blood-donor-details",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/GOOGLE-SHEET-URL/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/GOOGLE-SHEET-URL/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "name": "={{ $json.name }}",
+            "location": "={{ $json.location }}",
+            "phone": "={{ $json.phone }}",
+            "skill": "={{ $json.skill }}",
+            "email": "={{ $json.email }}",
+            "resourceType": "={{ $json.resourceType }}",
+            "age": "={{ $json.Age }}",
+            "gender": "={{ $json.gender }}",
+            "Bloodgroup": "={{ $json.Bloodgroup }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "location",
+              "displayName": "location",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "skill",
+              "displayName": "skill",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "resourceType",
+              "displayName": "resourceType",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "age",
+              "displayName": "age",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "gender",
+              "displayName": "gender",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Bloodgroup",
+              "displayName": "Bloodgroup",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -1200,
+        -192
+      ],
+      "id": "APPEND ROW SHEET-ID",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "GOOGLE-SHEET-API-ID",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "GOOGLE-SHEET-VALUR-ID",
+          "mode": "list",
+          "cachedResultName": "volunteer-sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/GOOGLE-SHEET-URL/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/GOOGLE-SHEET-URL/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -1040,
+        -192
+      ],
+      "id": "GOOGLE-SHEET-API-ID",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "GOOGLE-SHEET-API-ID",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "4e29923d-f721-48df-807c-efa8a87e69f6",
+              "leftValue": "={{ $json.volunteerType }}",
+              "rightValue": "={{ $('Append row in sheet').item.json.resourceType }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -880,
+        -192
+      ],
+      "id": "878fc119-d690-4e15-a661-a78c6780dfbc",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "c30b97f8-7fa3-42a9-9e0e-6b17a1ae3dca",
+              "leftValue": "={{ $('Get row(s) in sheet').item.json.location }}",
+              "rightValue": "={{ $('Append row in sheet').item.json.location }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -592,
+        -224
+      ],
+      "id": "760248fe-834c-4b8f-af88-671b6b821755",
+      "name": "If2"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.email }}",
+        "subject": "RESQLINK PLATFORM",
+        "emailType": "text",
+        "message": "HELLO DEAR VOLUNTEER! WE ARE VERY HAPPY TO ANOUNCE THAT SOMEONE REQUIREMENT MATCHED WITH YOUR RESOURCE PROVIDE THANKT",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -400,
+        -336
+      ],
+      "id": "NODE-VALUR-ID",
+      "name": "Send a message",
+      "webhookId": "2c0e99fb-d67e-4b05-99b2-2587910c2f5f",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "GMAIL-SECRET-AUTH-ID",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Append row in sheet').item.json.email }}",
+        "subject": "RESQLINK",
+        "emailType": "text",
+        "message": "=Name :{{ $('If2').item.json.name }}\nphone:{{ $('If2').item.json.phone }}\nlocation:{{ $('If2').item.json.location }}\nstatus:{{ $('If2').item.json.status }}\nyour request :{{ $('If2').item.json.volunteerType }} ----DEAR USER YOUR REQUEST HAS BEEN MATCHED BY THIS VOLUNTEER GIVEN INFORMATION ABOVE THANK YOU TEAM RESQLINK\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -224,
+        -336
+      ],
+      "id": "SRCRET-VALUE-ID",
+      "name": "Send a message1",
+      "webhookId": "d86eabfb-ac8b-4ca2-93cb-cb80403ea8f4",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "GMAIL-SECRET-AUTH-ID",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "If2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If2": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "1568078e-3423-4778-9f7e-0637dd7c2a90",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "22852c451e0028ab89d80aa9c47c0e6d4ca983dd6577f72f488f1512cca3dad1"
+  },
+  "id": "vHSWa0fYvwjf8sgh",
+  "tags": []
+}
